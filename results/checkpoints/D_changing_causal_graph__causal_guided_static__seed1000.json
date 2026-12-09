@@ -1,0 +1,157 @@
+{
+  "scenario_id": "D_changing_causal_graph",
+  "system_id": "causal_guided_static",
+  "seed": 1000,
+  "edges": [
+    [
+      "temp_a",
+      "temp_a"
+    ],
+    [
+      "catalyst",
+      "temp_a"
+    ],
+    [
+      "ambient",
+      "temp_a"
+    ],
+    [
+      "heater_cmd",
+      "temp_a"
+    ],
+    [
+      "temp_a",
+      "temp_b"
+    ],
+    [
+      "temp_b",
+      "temp_b"
+    ],
+    [
+      "level",
+      "temp_b"
+    ],
+    [
+      "ambient",
+      "temp_b"
+    ],
+    [
+      "temp_a",
+      "pressure"
+    ],
+    [
+      "pressure",
+      "pressure"
+    ],
+    [
+      "level",
+      "pressure"
+    ],
+    [
+      "valve_cmd",
+      "pressure"
+    ],
+    [
+      "level",
+      "level"
+    ],
+    [
+      "valve_cmd",
+      "level"
+    ],
+    [
+      "temp_a",
+      "catalyst"
+    ],
+    [
+      "catalyst",
+      "catalyst"
+    ],
+    [
+      "ambient",
+      "ambient"
+    ]
+  ],
+  "ground_truth_edges": [
+    [
+      "temp_a",
+      "temp_a"
+    ],
+    [
+      "heater_cmd",
+      "temp_a"
+    ],
+    [
+      "ambient",
+      "temp_a"
+    ],
+    [
+      "temp_b",
+      "temp_b"
+    ],
+    [
+      "temp_a",
+      "temp_b"
+    ],
+    [
+      "ambient",
+      "temp_b"
+    ],
+    [
+      "pressure",
+      "pressure"
+    ],
+    [
+      "temp_a",
+      "pressure"
+    ],
+    [
+      "temp_b",
+      "pressure"
+    ],
+    [
+      "valve_cmd",
+      "pressure"
+    ],
+    [
+      "catalyst",
+      "pressure"
+    ],
+    [
+      "level",
+      "level"
+    ],
+    [
+      "valve_cmd",
+      "level"
+    ],
+    [
+      "catalyst",
+      "catalyst"
+    ],
+    [
+      "temp_a",
+      "catalyst"
+    ],
+    [
+      "ambient",
+      "ambient"
+    ]
+  ],
+  "shd": 5,
+  "revised_nodes": [],
+  "cf_samples": [
+    {
+      "step": 5,
+      "identifiability": "identifiable",
+      "twin_world_mae": 0.0004474616915920027,
+      "reward_improvement": 0.010546214606295123
+    },
+    {
+      "step": 15,
+      "identifiability": "identifiable",
+      "twin_world_mae": 8.01803143471042e-05,
+      "reward_improvement": -0.01086793510198536
+    }
+  ]
+}

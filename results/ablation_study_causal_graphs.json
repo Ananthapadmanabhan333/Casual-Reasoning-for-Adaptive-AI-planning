@@ -1,0 +1,583 @@
+{
+  "A1_stable_causal_chem": {
+    "discovered_parents": {
+      "temp_a": [
+        "temp_a",
+        "pressure",
+        "heater_cmd"
+      ],
+      "temp_b": [
+        "temp_a",
+        "temp_b",
+        "level",
+        "ambient"
+      ],
+      "pressure": [
+        "temp_a",
+        "temp_b",
+        "pressure",
+        "valve_cmd"
+      ],
+      "level": [
+        "level",
+        "valve_cmd"
+      ],
+      "catalyst": [
+        "temp_a",
+        "catalyst"
+      ],
+      "ambient": [
+        "ambient"
+      ]
+    },
+    "ground_truth_edges": [
+      [
+        "temp_a",
+        "temp_a"
+      ],
+      [
+        "heater_cmd",
+        "temp_a"
+      ],
+      [
+        "ambient",
+        "temp_a"
+      ],
+      [
+        "temp_b",
+        "temp_b"
+      ],
+      [
+        "temp_a",
+        "temp_b"
+      ],
+      [
+        "level",
+        "temp_b"
+      ],
+      [
+        "ambient",
+        "temp_b"
+      ],
+      [
+        "pressure",
+        "pressure"
+      ],
+      [
+        "temp_a",
+        "pressure"
+      ],
+      [
+        "temp_b",
+        "pressure"
+      ],
+      [
+        "valve_cmd",
+        "pressure"
+      ],
+      [
+        "level",
+        "level"
+      ],
+      [
+        "valve_cmd",
+        "level"
+      ],
+      [
+        "catalyst",
+        "catalyst"
+      ],
+      [
+        "temp_a",
+        "catalyst"
+      ],
+      [
+        "ambient",
+        "ambient"
+      ]
+    ],
+    "assumptions": [
+      "Temporal Precedence: causes at time t strictly precede effects at time t+1 (eliminating cyclic transition ambiguity).",
+      "Markovian Transition Sufficiency: observed states and actions capture direct transition parents.",
+      "Local BIC Score Consistency with bootstrap edge-stability filtering."
+    ]
+  },
+  "B1_sparse_shift_chem": {
+    "discovered_parents": {
+      "temp_a": [
+        "temp_a",
+        "catalyst",
+        "heater_cmd"
+      ],
+      "temp_b": [
+        "temp_a",
+        "temp_b",
+        "level"
+      ],
+      "pressure": [
+        "temp_a",
+        "temp_b",
+        "pressure",
+        "valve_cmd"
+      ],
+      "level": [
+        "level",
+        "valve_cmd"
+      ],
+      "catalyst": [
+        "temp_a",
+        "catalyst"
+      ],
+      "ambient": [
+        "ambient"
+      ]
+    },
+    "ground_truth_edges": [
+      [
+        "temp_a",
+        "temp_a"
+      ],
+      [
+        "heater_cmd",
+        "temp_a"
+      ],
+      [
+        "ambient",
+        "temp_a"
+      ],
+      [
+        "temp_b",
+        "temp_b"
+      ],
+      [
+        "temp_a",
+        "temp_b"
+      ],
+      [
+        "level",
+        "temp_b"
+      ],
+      [
+        "ambient",
+        "temp_b"
+      ],
+      [
+        "pressure",
+        "pressure"
+      ],
+      [
+        "temp_a",
+        "pressure"
+      ],
+      [
+        "temp_b",
+        "pressure"
+      ],
+      [
+        "valve_cmd",
+        "pressure"
+      ],
+      [
+        "level",
+        "level"
+      ],
+      [
+        "valve_cmd",
+        "level"
+      ],
+      [
+        "catalyst",
+        "catalyst"
+      ],
+      [
+        "temp_a",
+        "catalyst"
+      ],
+      [
+        "ambient",
+        "ambient"
+      ]
+    ],
+    "assumptions": [
+      "Temporal Precedence: causes at time t strictly precede effects at time t+1 (eliminating cyclic transition ambiguity).",
+      "Markovian Transition Sufficiency: observed states and actions capture direct transition parents.",
+      "Local BIC Score Consistency with bootstrap edge-stability filtering."
+    ]
+  },
+  "D_changing_causal_graph": {
+    "discovered_parents": {
+      "temp_a": [
+        "temp_a",
+        "catalyst",
+        "ambient",
+        "heater_cmd"
+      ],
+      "temp_b": [
+        "temp_a",
+        "temp_b",
+        "level",
+        "ambient"
+      ],
+      "pressure": [
+        "temp_a",
+        "pressure",
+        "level",
+        "valve_cmd"
+      ],
+      "level": [
+        "level",
+        "valve_cmd"
+      ],
+      "catalyst": [
+        "temp_a",
+        "catalyst"
+      ],
+      "ambient": [
+        "ambient"
+      ]
+    },
+    "ground_truth_edges": [
+      [
+        "temp_a",
+        "temp_a"
+      ],
+      [
+        "heater_cmd",
+        "temp_a"
+      ],
+      [
+        "ambient",
+        "temp_a"
+      ],
+      [
+        "temp_b",
+        "temp_b"
+      ],
+      [
+        "temp_a",
+        "temp_b"
+      ],
+      [
+        "level",
+        "temp_b"
+      ],
+      [
+        "ambient",
+        "temp_b"
+      ],
+      [
+        "pressure",
+        "pressure"
+      ],
+      [
+        "temp_a",
+        "pressure"
+      ],
+      [
+        "temp_b",
+        "pressure"
+      ],
+      [
+        "valve_cmd",
+        "pressure"
+      ],
+      [
+        "level",
+        "level"
+      ],
+      [
+        "valve_cmd",
+        "level"
+      ],
+      [
+        "catalyst",
+        "catalyst"
+      ],
+      [
+        "temp_a",
+        "catalyst"
+      ],
+      [
+        "ambient",
+        "ambient"
+      ]
+    ],
+    "assumptions": [
+      "Temporal Precedence: causes at time t strictly precede effects at time t+1 (eliminating cyclic transition ambiguity).",
+      "Markovian Transition Sufficiency: observed states and actions capture direct transition parents.",
+      "Local BIC Score Consistency with bootstrap edge-stability filtering."
+    ]
+  },
+  "E_partially_observable_med": {
+    "discovered_parents": {
+      "vital_stability": [
+        "vital_stability",
+        "inflammation",
+        "risk_cue",
+        "dosage"
+      ],
+      "inflammation": [
+        "inflammation",
+        "risk_cue",
+        "dosage"
+      ],
+      "organ_load": [
+        "organ_load",
+        "dosage"
+      ],
+      "risk_cue": [
+        "risk_cue"
+      ]
+    },
+    "ground_truth_edges": [
+      [
+        "vital_stability",
+        "vital_stability"
+      ],
+      [
+        "inflammation",
+        "vital_stability"
+      ],
+      [
+        "organ_load",
+        "vital_stability"
+      ],
+      [
+        "dosage",
+        "vital_stability"
+      ],
+      [
+        "inflammation",
+        "inflammation"
+      ],
+      [
+        "dosage",
+        "inflammation"
+      ],
+      [
+        "organ_load",
+        "organ_load"
+      ],
+      [
+        "dosage",
+        "organ_load"
+      ],
+      [
+        "risk_cue",
+        "risk_cue"
+      ]
+    ],
+    "assumptions": [
+      "Temporal Precedence: causes at time t strictly precede effects at time t+1 (eliminating cyclic transition ambiguity).",
+      "Markovian Transition Sufficiency: observed states and actions capture direct transition parents.",
+      "Local BIC Score Consistency with bootstrap edge-stability filtering."
+    ]
+  },
+  "F1_counterfactual_persistent_chem": {
+    "discovered_parents": {
+      "temp_a": [
+        "temp_a",
+        "temp_b",
+        "catalyst",
+        "heater_cmd"
+      ],
+      "temp_b": [
+        "temp_a",
+        "temp_b",
+        "level"
+      ],
+      "pressure": [
+        "temp_a",
+        "pressure",
+        "valve_cmd"
+      ],
+      "level": [
+        "level",
+        "catalyst",
+        "ambient",
+        "valve_cmd"
+      ],
+      "catalyst": [
+        "temp_a",
+        "temp_b",
+        "catalyst"
+      ],
+      "ambient": [
+        "ambient"
+      ]
+    },
+    "ground_truth_edges": [
+      [
+        "temp_a",
+        "temp_a"
+      ],
+      [
+        "heater_cmd",
+        "temp_a"
+      ],
+      [
+        "ambient",
+        "temp_a"
+      ],
+      [
+        "temp_b",
+        "temp_b"
+      ],
+      [
+        "temp_a",
+        "temp_b"
+      ],
+      [
+        "level",
+        "temp_b"
+      ],
+      [
+        "ambient",
+        "temp_b"
+      ],
+      [
+        "pressure",
+        "pressure"
+      ],
+      [
+        "temp_a",
+        "pressure"
+      ],
+      [
+        "temp_b",
+        "pressure"
+      ],
+      [
+        "valve_cmd",
+        "pressure"
+      ],
+      [
+        "level",
+        "level"
+      ],
+      [
+        "valve_cmd",
+        "level"
+      ],
+      [
+        "catalyst",
+        "catalyst"
+      ],
+      [
+        "temp_a",
+        "catalyst"
+      ],
+      [
+        "ambient",
+        "ambient"
+      ]
+    ],
+    "assumptions": [
+      "Temporal Precedence: causes at time t strictly precede effects at time t+1 (eliminating cyclic transition ambiguity).",
+      "Markovian Transition Sufficiency: observed states and actions capture direct transition parents.",
+      "Local BIC Score Consistency with bootstrap edge-stability filtering."
+    ]
+  },
+  "G_replanning_after_failure": {
+    "discovered_parents": {
+      "temp_a": [
+        "temp_a",
+        "catalyst",
+        "heater_cmd"
+      ],
+      "temp_b": [
+        "temp_a",
+        "temp_b",
+        "level"
+      ],
+      "pressure": [
+        "temp_a",
+        "pressure",
+        "valve_cmd"
+      ],
+      "level": [
+        "level",
+        "catalyst",
+        "valve_cmd"
+      ],
+      "catalyst": [
+        "temp_a",
+        "catalyst"
+      ],
+      "ambient": [
+        "ambient"
+      ]
+    },
+    "ground_truth_edges": [
+      [
+        "temp_a",
+        "temp_a"
+      ],
+      [
+        "heater_cmd",
+        "temp_a"
+      ],
+      [
+        "ambient",
+        "temp_a"
+      ],
+      [
+        "temp_b",
+        "temp_b"
+      ],
+      [
+        "temp_a",
+        "temp_b"
+      ],
+      [
+        "level",
+        "temp_b"
+      ],
+      [
+        "ambient",
+        "temp_b"
+      ],
+      [
+        "pressure",
+        "pressure"
+      ],
+      [
+        "temp_a",
+        "pressure"
+      ],
+      [
+        "temp_b",
+        "pressure"
+      ],
+      [
+        "valve_cmd",
+        "pressure"
+      ],
+      [
+        "level",
+        "level"
+      ],
+      [
+        "valve_cmd",
+        "level"
+      ],
+      [
+        "catalyst",
+        "catalyst"
+      ],
+      [
+        "temp_a",
+        "catalyst"
+      ],
+      [
+        "ambient",
+        "ambient"
+      ]
+    ],
+    "assumptions": [
+      "Temporal Precedence: causes at time t strictly precede effects at time t+1 (eliminating cyclic transition ambiguity).",
+      "Markovian Transition Sufficiency: observed states and actions capture direct transition parents.",
+      "Local BIC Score Consistency with bootstrap edge-stability filtering."
+    ]
+  }
+}

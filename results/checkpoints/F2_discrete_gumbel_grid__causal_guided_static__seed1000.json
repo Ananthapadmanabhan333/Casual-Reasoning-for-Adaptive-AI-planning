@@ -1,0 +1,133 @@
+{
+  "scenario_id": "F2_discrete_gumbel_grid",
+  "system_id": "causal_guided_static",
+  "seed": 1000,
+  "edges": [
+    [
+      "zone",
+      "zone"
+    ],
+    [
+      "door_open",
+      "zone"
+    ],
+    [
+      "action",
+      "zone"
+    ],
+    [
+      "door_open",
+      "door_open"
+    ],
+    [
+      "battery",
+      "battery"
+    ],
+    [
+      "action",
+      "battery"
+    ],
+    [
+      "weather",
+      "weather"
+    ],
+    [
+      "battery",
+      "cargo"
+    ],
+    [
+      "zone",
+      "hazard"
+    ],
+    [
+      "hazard",
+      "hazard"
+    ],
+    [
+      "action",
+      "hazard"
+    ]
+  ],
+  "ground_truth_edges": [
+    [
+      "zone",
+      "zone"
+    ],
+    [
+      "door_open",
+      "zone"
+    ],
+    [
+      "battery",
+      "zone"
+    ],
+    [
+      "action",
+      "zone"
+    ],
+    [
+      "door_open",
+      "door_open"
+    ],
+    [
+      "battery",
+      "battery"
+    ],
+    [
+      "action",
+      "battery"
+    ],
+    [
+      "weather",
+      "weather"
+    ],
+    [
+      "cargo",
+      "cargo"
+    ],
+    [
+      "zone",
+      "cargo"
+    ],
+    [
+      "action",
+      "cargo"
+    ],
+    [
+      "hazard",
+      "hazard"
+    ],
+    [
+      "action",
+      "hazard"
+    ],
+    [
+      "action",
+      "door_open"
+    ],
+    [
+      "weather",
+      "hazard"
+    ],
+    [
+      "weather",
+      "battery"
+    ]
+  ],
+  "shd": 9,
+  "revised_nodes": [],
+  "cf_samples": [
+    {
+      "step": 5,
+      "identifiability": "identifiable",
+      "twin_world_mae": 0.0,
+      "reward_improvement": 0.0
+    },
+    {
+      "step": 15,
+      "identifiability": "partially_identifiable",
+      "twin_world_mae": 0.375,
+      "reward_improvement": 0.0
+    }
+  ]
+}

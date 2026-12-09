@@ -1,0 +1,109 @@
+{
+  "scenario_id": "B3_cartpole_gravity_shift",
+  "system_id": "causal_plan_full",
+  "seed": 1000,
+  "edges": [
+    [
+      "cart_pos",
+      "cart_pos"
+    ],
+    [
+      "cart_vel",
+      "cart_pos"
+    ],
+    [
+      "cart_vel",
+      "cart_vel"
+    ],
+    [
+      "pole_angle",
+      "cart_vel"
+    ],
+    [
+      "force_dir",
+      "cart_vel"
+    ],
+    [
+      "pole_angle",
+      "pole_angle"
+    ],
+    [
+      "pole_ang_vel",
+      "pole_angle"
+    ],
+    [
+      "pole_angle",
+      "pole_ang_vel"
+    ],
+    [
+      "pole_ang_vel",
+      "pole_ang_vel"
+    ],
+    [
+      "force_dir",
+      "pole_ang_vel"
+    ]
+  ],
+  "ground_truth_edges": [
+    [
+      "cart_pos",
+      "cart_pos"
+    ],
+    [
+      "cart_vel",
+      "cart_pos"
+    ],
+    [
+      "cart_vel",
+      "cart_vel"
+    ],
+    [
+      "pole_angle",
+      "cart_vel"
+    ],
+    [
+      "pole_ang_vel",
+      "cart_vel"
+    ],
+    [
+      "force_dir",
+      "cart_vel"
+    ],
+    [
+      "pole_angle",
+      "pole_angle"
+    ],
+    [
+      "pole_ang_vel",
+      "pole_angle"
+    ],
+    [
+      "pole_angle",
+      "pole_ang_vel"
+    ],
+    [
+      "pole_ang_vel",
+      "pole_ang_vel"
+    ],
+    [
+      "force_dir",
+      "pole_ang_vel"
+    ]
+  ],
+  "shd": 1,
+  "revised_nodes": [],
+  "cf_samples": [
+    {
+      "step": 5,
+      "identifiability": "identifiable",
+      "twin_world_mae": 0.0011465490590302288,
+      "reward_improvement": 0.0
+    },
+    {
+      "step": 15,
+      "identifiability": "identifiable",
+      "twin_world_mae": 0.0011492424439160168,
+      "reward_improvement": 0.0
+    }
+  ]
+}

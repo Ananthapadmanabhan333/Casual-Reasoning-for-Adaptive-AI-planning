@@ -1,0 +1,23 @@
+{
+  "experiment_name": "ablation_study",
+  "description": "Systematic removal of each individual component of CAUSAL-PLAN across 10 paired random seeds.",
+  "seeds": [1000, 1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1009],
+  "systems": [
+    "causal_plan_full",
+    "abl_no_discovery",
+    "abl_no_scm",
+    "abl_no_counterfactual",
+    "abl_no_adaptive_planner",
+    "abl_no_uncertainty",
+    "abl_no_model_update"
+  ],
+  "scenarios": [
+    "A1_stable_causal_chem",
+    "B1_sparse_shift_chem",
+    "D_changing_causal_graph",
+    "E_partially_observable_med",
+    "F1_counterfactual_persistent_chem",
+    "G_replanning_after_failure"
+  ],
+  "results_dir": "results"
+}

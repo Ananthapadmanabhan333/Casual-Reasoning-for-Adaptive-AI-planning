@@ -1,0 +1,101 @@
+{
+  "scenario_id": "E_partially_observable_med",
+  "system_id": "causal_plan_full",
+  "seed": 1000,
+  "edges": [
+    [
+      "vital_stability",
+      "vital_stability"
+    ],
+    [
+      "inflammation",
+      "vital_stability"
+    ],
+    [
+      "risk_cue",
+      "vital_stability"
+    ],
+    [
+      "dosage",
+      "vital_stability"
+    ],
+    [
+      "inflammation",
+      "inflammation"
+    ],
+    [
+      "risk_cue",
+      "inflammation"
+    ],
+    [
+      "dosage",
+      "inflammation"
+    ],
+    [
+      "organ_load",
+      "organ_load"
+    ],
+    [
+      "dosage",
+      "organ_load"
+    ],
+    [
+      "risk_cue",
+      "risk_cue"
+    ]
+  ],
+  "ground_truth_edges": [
+    [
+      "vital_stability",
+      "vital_stability"
+    ],
+    [
+      "inflammation",
+      "vital_stability"
+    ],
+    [
+      "organ_load",
+      "vital_stability"
+    ],
+    [
+      "dosage",
+      "vital_stability"
+    ],
+    [
+      "inflammation",
+      "inflammation"
+    ],
+    [
+      "dosage",
+      "inflammation"
+    ],
+    [
+      "organ_load",
+      "organ_load"
+    ],
+    [
+      "dosage",
+      "organ_load"
+    ],
+    [
+      "risk_cue",
+      "risk_cue"
+    ]
+  ],
+  "shd": 3,
+  "revised_nodes": [],
+  "cf_samples": [
+    {
+      "step": 5,
+      "identifiability": "identifiable",
+      "twin_world_mae": 0.021982821964014382,
+      "reward_improvement": -0.06126401316450791
+    },
+    {
+      "step": 15,
+      "identifiability": "identifiable",
+      "twin_world_mae": 0.01050459655863363,
+      "reward_improvement": -0.029275403049801252
+    }
+  ]
+}

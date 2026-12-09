@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use CAUSAL-PLAN software, benchmarks, or working manuscript drafts in academic research, please cite this repository."
+type: software
+title: "CAUSAL-PLAN: Causal Reasoning for Adaptive AI Planning"
+version: 0.1.0
+date-released: 2026-12-09
+license: MIT
+repository-code: "https://github.com/Ananthapadmanabhan333/Casual-Reasoning-for-Adaptive-AI-planning"
+abstract: >-
+  An open-source causal AI planning engine, reproducible 10-seed experimental
+  laboratory, and interactive research workbench implementing surprise-triggered
+  localized causal adaptation, structured causal ambiguity sets, and
+  identifiability-guarded counterfactual evaluation.
+keywords:
+  - causal inference
+  - structural causal models
+  - counterfactual reasoning
+  - causal reinforcement learning
+  - adaptive planning
+  - distribution shift
+  - reproducible research
+authors:
+  - name: "CAUSAL-PLAN Research Contributors"

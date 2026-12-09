@@ -1,0 +1,149 @@
+{
+  "scenario_id": "G_replanning_after_failure",
+  "system_id": "causal_guided_static",
+  "seed": 1000,
+  "edges": [
+    [
+      "temp_a",
+      "temp_a"
+    ],
+    [
+      "catalyst",
+      "temp_a"
+    ],
+    [
+      "heater_cmd",
+      "temp_a"
+    ],
+    [
+      "temp_a",
+      "temp_b"
+    ],
+    [
+      "temp_b",
+      "temp_b"
+    ],
+    [
+      "level",
+      "temp_b"
+    ],
+    [
+      "temp_a",
+      "pressure"
+    ],
+    [
+      "pressure",
+      "pressure"
+    ],
+    [
+      "valve_cmd",
+      "pressure"
+    ],
+    [
+      "level",
+      "level"
+    ],
+    [
+      "catalyst",
+      "level"
+    ],
+    [
+      "valve_cmd",
+      "level"
+    ],
+    [
+      "temp_a",
+      "catalyst"
+    ],
+    [
+      "catalyst",
+      "catalyst"
+    ],
+    [
+      "ambient",
+      "ambient"
+    ]
+  ],
+  "ground_truth_edges": [
+    [
+      "temp_a",
+      "temp_a"
+    ],
+    [
+      "heater_cmd",
+      "temp_a"
+    ],
+    [
+      "ambient",
+      "temp_a"
+    ],
+    [
+      "temp_b",
+      "temp_b"
+    ],
+    [
+      "temp_a",
+      "temp_b"
+    ],
+    [
+      "level",
+      "temp_b"
+    ],
+    [
+      "ambient",
+      "temp_b"
+    ],
+    [
+      "pressure",
+      "pressure"
+    ],
+    [
+      "temp_a",
+      "pressure"
+    ],
+    [
+      "temp_b",
+      "pressure"
+    ],
+    [
+      "valve_cmd",
+      "pressure"
+    ],
+    [
+      "level",
+      "level"
+    ],
+    [
+      "valve_cmd",
+      "level"
+    ],
+    [
+      "catalyst",
+      "catalyst"
+    ],
+    [
+      "temp_a",
+      "catalyst"
+    ],
+    [
+      "ambient",
+      "ambient"
+    ]
+  ],
+  "shd": 5,
+  "revised_nodes": [],
+  "cf_samples": [
+    {
+      "step": 5,
+      "identifiability": "identifiable",
+      "twin_world_mae": 0.0005935378527264628,
+      "reward_improvement": 0.009983267498028137
+    },
+    {
+      "step": 15,
+      "identifiability": "identifiable",
+      "twin_world_mae": 6.040240885351692e-05,
+      "reward_improvement": -0.00849121365979677
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+# Python virtual environments & bytecode
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Frontend dependencies & build artifacts
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+*.tsbuildinfo
+
+# Local secrets & environment variables (never commit!)
+.env
+.env.*
+*.pem
+*.key
+secrets/
+
+# Interactive local session history (ephemeral)
+results/platform_history.json
+
+# OS & editor clutter
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

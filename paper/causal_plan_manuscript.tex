@@ -1,0 +1,76 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{natbib}
+
+\title{\textbf{CAUSAL-PLAN: Surprise-Triggered Localized Causal Adaptation and Uncertainty-Aware Counterfactual Replanning}}
+\author{CAUSAL-PLAN Independent Research Project \\ \small{\textit{Working Manuscript Draft --- Not Peer-Reviewed or Accepted}}}
+\date{2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Model-based reinforcement learning (MBRL) and automated planning systems perform reliably in stationary environments, yet frequently collapse under unannounced structural distribution shifts, actuator faults, and unobserved disturbances. Building on the Independent Causal Mechanisms (ICM) principle and recent causal world-model necessity theory \citep{richens2024robust}, we introduce \textbf{CAUSAL-PLAN}, a modular online adaptive causal planning framework combining: (i) per-mechanism CUSUM causal surprise monitoring for localized $\mathcal{O}(k)$ parameter and parent-set revision while preserving invariant mechanisms; (ii) structured causal ambiguity sets propagating per-mechanism epistemic posteriors into CVaR risk-sensitive receding-horizon planning; and (iii) surprise-triggered Rung-3 counterfactual evaluation with explicit identifiability fallback guards. Across 11 reproducible scenarios ($N=10$ paired seeds, Holm--Bonferroni $\alpha=0.05$), CAUSAL-PLAN achieves statistically significant gains over online-retrained monolithic MBRL under sparse actuator faults ($+140.00$ reward, $100\%$ vs.\ $0\%$ goal achievement, $p_{\mathrm{Holm}}=0.0078$, Cliff's $\delta=+1.00$), changing causal graphs ($+23.68$, $57.5\%$ fewer safety violations, $p_{\mathrm{Holm}}=0.0098$), and post-failure replanning ($+88.05$, $p_{\mathrm{Holm}}=0.0078$) at $1.30\times$ continuous latency overhead ($24.6\,\mathrm{ms/step}$). We also report five empirically verified failure modes delineating exact boundaries of validity.
+\end{abstract}
+
+\section{Introduction}
+Autonomous planners---from symbolic planning and acting \citep{ghallab2016automated} to probabilistic world models \citep{chua2018deep,hafner2025mastering}---assume stationary or globally entangled dynamics. When sparse physical mechanisms shift \citep{peters2017elements,scholkopf2021toward}, monolithic models suffer global interference while unstructured robust MDPs \citep{iyengar2005robust,nilim2005robust} incur severe conservatism. We investigate whether causal inference and counterfactual reasoning improve the reliability and adaptability of AI planning systems in dynamic and uncertain environments.
+
+\section{Related Work}
+Our work bridges Structural Causal Models and Pearl's Causal Hierarchy \citep{pearl2009causality,bareinboim2022pearl}, constraint-, score-, MDL-, and continuous causal discovery \citep{glymour2019review,zheng2018dags,brouillard2020differentiable,lippe2022efficient,budhathoki2018causal,seng2024learning}, causal RL and world models \citep{deng2023causal,zeng2025survey,wang2022causal,huang2022adarl,richens2024robust}, counterfactual RL \citep{buesing2019woulda,oberst2019counterfactual,pitis2022mocoda}, robust decision-making under imperfect causal knowledge \citep{karimi2020algorithmic,karimi2021algorithmic}, and explainable/verifiable planning \citep{fox2017explainable,madumal2020explainable,vinzent2023neural}.
+
+\section{Problem Formulation}
+We model dynamic sequential planning as a Non-Stationary Factored Structural Causal Decision Process (FSC-DP) with time-indexed structural equations $S_{t+1}^{(i)} \leftarrow f_{i,t}(\mathrm{Pa}_t(S_{t+1}^{(i)}), U_t^{(i)})$, sparse shift sets $\Delta_s$ ($k = |\Delta_s| \ll d$), persistent exogenous noise ($\rho \in [0,1)$), and safety constraints $\mathcal{C}_{\mathrm{safe}}(s_t, a_t) \le 0$.
+
+\section{Research Gap}
+Six core gaps motivate CAUSAL-PLAN: non-constructive shift robustness proofs, offline-only counterfactual RL, absence of calibrated online mechanism-change localization, the exploitation--conservatism dilemma, unfaithful post-hoc explanations, and uncharacterized real-time compute overhead.
+
+\section{Causal Architecture}
+CAUSAL-PLAN couples temporal causal discovery, a NetworkX-backed factored epistemic SCM separating Rung-1 conditioning from Rung-2 graph mutilation, CUSUM causal surprise monitoring, surprise-triggered Rung-3 abduction, and vectorized CVaR receding-horizon planning.
+
+\section{Proposed Method}
+Upon observing transition $(s_t, a_t, s_{t+1}^{\mathrm{obs}})$, per-variable negative log-predictive density $\psi_t^{(i)}$ updates sequential CUSUM statistics $C_t^{(i)}$. Exceeding $\tau_{\mathrm{shift}}$ triggers surgical $\mathcal{O}(k)$ mechanism refitting and local BIC parent revision strictly for flagged nodes while leaving invariant nodes untouched. Candidate plans are scored over posterior SCM ensemble draws $m$ via
+$\mathcal{J}(\pi) = (1-\lambda)\mathbb{E}_m[G_m(\pi)] + \lambda\,\mathrm{CVaR}_{\alpha}(G_m(\pi)) - \beta\,\widehat{P}_{\mathrm{viol}}(\pi)$.
+
+\section{Experimental Methodology}
+We evaluate 5 comparable systems (`model\_free\_rl`, `fixed\_transition\_model`, `model\_based\_online`, `causal\_guided\_static`, `causal\_plan\_full`) across 11 scenarios (A--G), 6 component ablations, 3 synthetic/diagnostic discovery benchmarks, a confounded ATE benchmark, counterfactual identifiability stress tests, and sparsity/CVaR sensitivity sweeps over $N=10$ paired seeds with Holm--Bonferroni Wilcoxon tests and Cliff's $\delta$.
+
+\section{Results}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_main_benchmarks.png}
+  \caption{Five-system cumulative reward comparison across continuous scenarios ($N=10$ seeds, 95\% bootstrap CIs).}
+  \label{fig:main}
+\end{figure}
+
+CAUSAL-PLAN achieves statistically significant gains over `model\_based\_online` in `B1` ($+140.00$, $p_{\mathrm{Holm}}=0.0078$, $\delta=+1.00$), `B2` ($+402.20$, $p_{\mathrm{Holm}}=0.0078$), `D` ($+23.68$, $p_{\mathrm{Holm}}=0.0098$, violations $-57.5\%$), and `G` ($+88.05$, $p_{\mathrm{Holm}}=0.0078$) at $1.30\times$ continuous latency ($24.6\,\mathrm{ms/step}$). On synthetic discovery, PC and GES (`DirF1` $0.66$--$0.81$) strongly outperform standardized NOTEARS (`DirF1` $0.04$--$0.26$), corroborating \citet{seng2024learning}. Graph-mutilated interventions remove $96.2\%$ of confounding bias ($\mathrm{MAE}=0.0441$ vs.\ naive $1.1478$).
+
+\section{Counterfactual Analysis}
+Twin-world counterfactual error is $0.0115$ under identifiable additive Gaussian noise and degrades transparently under bimodal noise ($0.14$--$0.22$) with calibrated `non\_identifiable\_fallback` warnings and expanded epistemic uncertainty. In persistent disturbance planning (`F1`), counterfactual recovery reduces safety violations ($0.2$ vs.\ $1.3$) and raises goal rate ($70\%$ vs.\ $40\%$), though mean reward gains vs.\ `abl\_no\_counterfactual` are non-significant ($+0.93$).
+
+\section{Ablation Studies}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{figures/fig2_ablations.png}
+  \caption{Six-component ablation study across 10 paired seeds.}
+  \label{fig:ablations}
+\end{figure}
+Removing Causal Model Update ($-141.54$ to $-172.45$), Factored SCM ($-23.68$ to $-140.00$), or Multi-Step Planning ($-28.85$ to $-78.48$) yields large, significant losses ($p_{\mathrm{Holm}} \le 0.039$). Removing epistemic uncertainty worsens `D` $\mathrm{CVaR}_{0.10}$ by $30.3\%$ ($\delta=+0.54$).
+
+\section{Discussion}
+Surgical localized updating prevents pre-shift/post-shift slope cancellation across invariant variables, while temporal precedence avoids static continuous DAG pathologies.
+
+\section{Limitations}
+Five empirical failure modes are documented: (1) unmasked external hard interventions triggering spurious CUSUM updates (`C`), (2) shared unobserved confounders breaking diagonal additive abduction (`E`), (3) low-sample sparsity and $184.6\,\mathrm{ms/step}$ latency in unvectorized tabular discrete SCMs (`F2`), (4) standardized NOTEARS orientation collapse, and (5) safety exposure during the 6-step post-shift refit lag (`B2`, `G`).
+
+\section{Conclusion}
+CAUSAL-PLAN provides a reproducible, falsifiably validated foundation for modular causal adaptation in sequential planning, demonstrating large shift-adaptation gains alongside transparent boundaries of validity.
+
+\bibliographystyle{plainnat}
+\bibliography{../docs/references}
+
+\end{document}

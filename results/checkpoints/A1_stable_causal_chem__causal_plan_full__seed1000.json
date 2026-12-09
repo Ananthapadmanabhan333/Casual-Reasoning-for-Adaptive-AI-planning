@@ -1,0 +1,165 @@
+{
+  "scenario_id": "A1_stable_causal_chem",
+  "system_id": "causal_plan_full",
+  "seed": 1000,
+  "edges": [
+    [
+      "temp_a",
+      "temp_a"
+    ],
+    [
+      "pressure",
+      "temp_a"
+    ],
+    [
+      "heater_cmd",
+      "temp_a"
+    ],
+    [
+      "temp_a",
+      "temp_b"
+    ],
+    [
+      "temp_b",
+      "temp_b"
+    ],
+    [
+      "level",
+      "temp_b"
+    ],
+    [
+      "ambient",
+      "temp_b"
+    ],
+    [
+      "catalyst",
+      "temp_b"
+    ],
+    [
+      "temp_a",
+      "pressure"
+    ],
+    [
+      "temp_b",
+      "pressure"
+    ],
+    [
+      "pressure",
+      "pressure"
+    ],
+    [
+      "valve_cmd",
+      "pressure"
+    ],
+    [
+      "catalyst",
+      "pressure"
+    ],
+    [
+      "level",
+      "level"
+    ],
+    [
+      "valve_cmd",
+      "level"
+    ],
+    [
+      "temp_a",
+      "catalyst"
+    ],
+    [
+      "catalyst",
+      "catalyst"
+    ],
+    [
+      "ambient",
+      "ambient"
+    ]
+  ],
+  "ground_truth_edges": [
+    [
+      "temp_a",
+      "temp_a"
+    ],
+    [
+      "heater_cmd",
+      "temp_a"
+    ],
+    [
+      "ambient",
+      "temp_a"
+    ],
+    [
+      "temp_b",
+      "temp_b"
+    ],
+    [
+      "temp_a",
+      "temp_b"
+    ],
+    [
+      "level",
+      "temp_b"
+    ],
+    [
+      "ambient",
+      "temp_b"
+    ],
+    [
+      "pressure",
+      "pressure"
+    ],
+    [
+      "temp_a",
+      "pressure"
+    ],
+    [
+      "temp_b",
+      "pressure"
+    ],
+    [
+      "valve_cmd",
+      "pressure"
+    ],
+    [
+      "level",
+      "level"
+    ],
+    [
+      "valve_cmd",
+      "level"
+    ],
+    [
+      "catalyst",
+      "catalyst"
+    ],
+    [
+      "temp_a",
+      "catalyst"
+    ],
+    [
+      "ambient",
+      "ambient"
+    ]
+  ],
+  "shd": 4,
+  "revised_nodes": [
+    "catalyst",
+    "pressure",
+    "temp_b"
+  ],
+  "cf_samples": [
+    {
+      "step": 5,
+      "identifiability": "identifiable",
+      "twin_world_mae": 0.000267104740439731,
+      "reward_improvement": 0.008971321154066847
+    },
+    {
+      "step": 15,
+      "identifiability": "identifiable",
+      "twin_world_mae": 0.001864185262749336,
+      "reward_improvement": 0.029261132979685467
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "experiment_name": "main_benchmarks",
+  "description": "CAUSAL-PLAN 10-seed evaluation across Scenarios A-G, 5 comparable baseline systems, causal discovery, ATE interventions, counterfactual stress tests, and sensitivity sweeps.",
+  "seeds": [1000, 1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1009],
+  "sensitivity_seeds": [1000, 1001, 1002, 1003, 1004, 1005],
+  "systems": [
+    "model_free_rl",
+    "model_based_online",
+    "fixed_transition_model",
+    "causal_guided_static",
+    "causal_plan_full"
+  ],
+  "scenarios": [
+    "A1_stable_causal_chem",
+    "A2_stable_cartpole",
+    "B1_sparse_shift_chem",
+    "B2_dense_shift_boundary",
+    "B3_cartpole_gravity_shift",
+    "C_unexpected_interventions",
+    "D_changing_causal_graph",
+    "E_partially_observable_med",
+    "F1_counterfactual_persistent_chem",
+    "F2_discrete_gumbel_grid",
+    "G_replanning_after_failure"
+  ],
+  "results_dir": "results",
+  "run_discovery_and_interventions": true,
+  "run_sensitivity": true
+}
